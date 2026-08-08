@@ -1,0 +1,18 @@
+# Given a sorted array and a target value, return the index if the target is found.
+# If not, return the index where it would be if it were inserted in order.
+
+nums = list(map(int, input("Enter sorted array: ").split()))
+target = int(input("Enter target: "))
+
+left = 0
+right = len(nums)
+
+while left < right:
+    mid = (left + right) // 2
+
+    if nums[mid] < target:
+        left = mid + 1
+    else:
+        right = mid
+
+print("Index:", left)

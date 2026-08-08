@@ -1,0 +1,39 @@
+# Given an undirected graph with V vertices and E edges,
+# check whether it contains any cycle or not.
+
+def dfs(node, parent):
+    visited[node] = True
+
+    for neighbor in graph[node]:
+        if not visited[neighbor]:
+            if dfs(neighbor, node):
+                return True
+        elif neighbor != parent:
+            return True
+
+    return False
+
+
+v = int(input("Enter number of vertices: "))
+e = int(input("Enter number of edges: "))
+
+graph = [[] for _ in range(v)]
+
+for i in range(e):
+    u, w = map(int, input("Enter edge: ").split())
+    graph[u].append(w)
+    graph[w].append(u)
+
+visited = [False] * v
+cycle = False
+
+for i in range(v):
+    if not visited[i]:
+        if dfs(i, -1):
+            cycle = True
+            break
+
+if cycle:
+    print("Cycle exists")
+else:
+    print("No cycle")
